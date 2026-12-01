@@ -15,6 +15,7 @@ export const movieCardSelect = {
   rating: true,
   voteCount: true,
   runtime: true,
+  trailerUrl: true,
   genres: { select: { genre: { select: { id: true, name: true } } } },
 } satisfies Prisma.MovieSelect
 
@@ -77,6 +78,7 @@ export async function trendingMovies(limit = 6): Promise<CatalogueMovie[]> {
         rating: m.vote_average,
         voteCount: m.vote_count,
         runtime: null,
+        trailerUrl: null,
         genres: m.genre_ids.flatMap(id => (genreById.has(id) ? [{ genre: genreById.get(id)! }] : [])),
       }))
   } catch (error) {

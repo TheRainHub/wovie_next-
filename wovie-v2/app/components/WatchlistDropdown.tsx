@@ -105,7 +105,7 @@ export default function WatchlistDropdown({ movieId, watchlists: initialWatchlis
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10, scale: 0.95 }}
           transition={{ duration: 0.2 }}
-          className="absolute top-full mt-2 left-0 w-64 bg-[#1a1c23] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50 flex flex-col max-h-[320px]"
+          className="absolute top-full mt-2 left-0 w-64 bg-[#1a1c23] border border-white/10 rounded-lg overflow-hidden z-50 flex flex-col max-h-[320px]"
           onClick={e => e.stopPropagation()}
           role="dialog"
           aria-label="Save to a list"

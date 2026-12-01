@@ -13,7 +13,7 @@ export default function CatalogueFilters({ genres, query }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <nav aria-label="Sort films" className="flex items-center gap-1 overflow-x-auto hide-scrollbar">
-        <span className="text-xs uppercase tracking-wider text-white/40 mr-2 flex-shrink-0">Sort</span>
+        <span className="text-sm text-white/50 mr-2 flex-shrink-0">Sort</span>
         {(Object.keys(SORTS) as Sort[]).map(sort => (
           <Chip key={sort} href={href({ sort })} active={query.sort === sort}>
             {SORTS[sort]}

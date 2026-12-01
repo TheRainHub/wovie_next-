@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Info, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import PosterCard from '@/app/components/PosterCard'
 import { listMovies, type CatalogueMovie } from '@/app/lib/catalog'
 import { formatRuntime, formatScore, formatVotes, yearOf } from '@/app/lib/format'
@@ -35,11 +35,11 @@ function NumberOne({ movie }: { movie: CatalogueMovie }) {
   return (
     <Link
       href={`/movies/${movie.id}`}
-      className="group relative block rounded-2xl overflow-hidden mb-12 bg-card"
+      className="group relative block rounded-lg overflow-hidden mb-12 bg-card"
       style={{ height: 'clamp(320px, 36vw, 460px)' }}
     >
       {movie.backdropUrl && (
-        <Image src={movie.backdropUrl} alt="" fill priority sizes="(max-width: 1400px) 100vw, 1400px" className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+        <Image src={movie.backdropUrl} alt="" fill priority sizes="(max-width: 1400px) 100vw, 1400px" className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/30 to-transparent" />
@@ -49,11 +49,11 @@ function NumberOne({ movie }: { movie: CatalogueMovie }) {
           1
         </span>
         <div className="max-w-2xl pb-1">
-          <h2 className="text-3xl sm:text-5xl font-bold leading-tight mb-3 drop-shadow-lg">{movie.title}</h2>
+          <h2 className="text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mb-3 group-hover:underline underline-offset-4 decoration-2">{movie.title}</h2>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/70 mb-3">
             <span className="flex items-center gap-1">
-              <Star className="w-4 h-4 text-amber-400 fill-amber-400" aria-hidden />
-              <span className="text-amber-400 font-bold">{formatScore(movie.rating)}</span>
+              <Star className="w-4 h-4 text-accent-yellow fill-accent-yellow" aria-hidden />
+              <span className="text-white font-bold">{formatScore(movie.rating)}</span>
               <span className="text-white/50">TMDB · {formatVotes(movie.voteCount)}</span>
             </span>
             {year && <><span className="text-white/30" aria-hidden>·</span><span>{year}</span></>}
@@ -67,10 +67,7 @@ function NumberOne({ movie }: { movie: CatalogueMovie }) {
           {movie.description && (
             <p className="hidden md:block text-white/60 text-sm leading-relaxed line-clamp-2 mb-5">{movie.description}</p>
           )}
-          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-black group-hover:bg-white/90 transition-colors">
-            <Info className="w-4 h-4" aria-hidden />
-            View film
-          </span>
+          <span className="btn-primary">Open the film</span>
         </div>
       </div>
     </Link>

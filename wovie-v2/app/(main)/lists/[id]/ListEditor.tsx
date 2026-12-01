@@ -84,7 +84,7 @@ export default function ListEditor({ id, name: initialName, movies: initialMovie
               autoFocus
               className="bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-2xl font-bold text-white focus:outline-none focus:border-accent/60"
             />
-            <button type="submit" disabled={busy || !draft.trim()} className="px-4 py-2 rounded-lg bg-white text-black text-sm font-semibold disabled:opacity-50">
+            <button type="submit" disabled={busy || !draft.trim()} className="btn-primary py-2">
               Save
             </button>
             <button type="button" onClick={() => { setEditing(false); setDraft(name) }} className="px-4 py-2 rounded-lg text-sm text-white/60 hover:text-white">
@@ -100,11 +100,11 @@ export default function ListEditor({ id, name: initialName, movies: initialMovie
 
         {!editing && (
           <div className="flex gap-2">
-            <button type="button" onClick={() => setEditing(true)} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">
+            <button type="button" onClick={() => setEditing(true)} className="btn-secondary py-2">
               <Pencil className="w-4 h-4" aria-hidden />
               Rename
             </button>
-            <button type="button" onClick={remove} disabled={busy} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-sm">
+            <button type="button" onClick={remove} disabled={busy} className="btn-secondary py-2 text-red-300 hover:text-red-200">
               <Trash2 className="w-4 h-4" aria-hidden />
               Delete list
             </button>
@@ -112,7 +112,7 @@ export default function ListEditor({ id, name: initialName, movies: initialMovie
         )}
       </header>
 
-      {error && <p role="alert" className="mb-6 text-sm text-red-400 bg-red-400/10 rounded-lg px-3 py-2">{error}</p>}
+      {error && <p role="alert" className="mb-6 text-sm text-red-400">{error}</p>}
 
       {movies.length > 0 ? (
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
@@ -131,7 +131,7 @@ export default function ListEditor({ id, name: initialName, movies: initialMovie
           ))}
         </ul>
       ) : (
-        <p className="bg-white/5 border border-white/10 rounded-xl p-8 text-center text-white/40">
+        <p className="border-t border-white/10 pt-8 text-white/60">
           Nothing here yet. <Link href="/movies" className="text-white/70 underline underline-offset-4 hover:text-white">Browse films</Link>{' '}
           and use &ldquo;Add to list&rdquo;.
         </p>

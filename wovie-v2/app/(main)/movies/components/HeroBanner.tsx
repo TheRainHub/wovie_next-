@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Info, Play, Star } from 'lucide-react'
+import { Play, Star } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { formatRuntime, formatScore, yearOf } from '@/app/lib/format'
@@ -70,25 +70,19 @@ export default function HeroBanner({ movie: trending }: { movie: Movie }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <p
-              className={`inline-flex items-center px-3 py-1.5 rounded-full mb-4 text-xs font-semibold tracking-wide border ${
-                lastViewed
-                  ? 'bg-blue-500/20 border-blue-500/30 text-blue-300'
-                  : 'bg-red-500/20 border-red-500/30 text-red-300'
-              }`}
-            >
-              {lastViewed ? 'You looked at this last' : '#1 trending today on TMDB'}
+            <p className="mb-3 text-sm font-semibold text-white/70">
+              {lastViewed ? 'You looked at this last' : 'Number one on TMDB today'}
             </p>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg max-w-3xl leading-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 max-w-3xl leading-[1.05] tracking-tight">
               {movie.title}
             </h1>
 
             <div className="flex items-center gap-2 text-sm text-white/70 mb-4 flex-wrap">
               {movie.voteCount > 0 && (
                 <span className="flex items-center gap-1" title={`${movie.voteCount.toLocaleString('en-US')} votes on TMDB`}>
-                  <Star className="w-4 h-4 text-amber-400 fill-amber-400" aria-hidden />
-                  <span className="text-amber-400 font-bold">{formatScore(movie.rating)}</span>
+                  <Star className="w-4 h-4 text-accent-yellow fill-accent-yellow" aria-hidden />
+                  <span className="text-white font-bold">{formatScore(movie.rating)}</span>
                   <span className="text-white/40">TMDB</span>
                 </span>
               )}
@@ -96,13 +90,7 @@ export default function HeroBanner({ movie: trending }: { movie: Movie }) {
               {runtime && <><span className="text-white/30" aria-hidden>·</span><span>{runtime}</span></>}
             </div>
 
-            <ul className="flex flex-wrap gap-2 mb-5">
-              {movie.genres.slice(0, 4).map(g => (
-                <li key={g.genre.name} className="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/10 text-white/80">
-                  {g.genre.name}
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm text-white/70 mb-5">{movie.genres.slice(0, 4).map(g => g.genre.name).join(' · ')}</p>
 
             {movie.description && (
               <p className="text-white/60 text-sm leading-relaxed max-w-xl mb-6 line-clamp-3">{movie.description}</p>
@@ -111,15 +99,14 @@ export default function HeroBanner({ movie: trending }: { movie: Movie }) {
             <div className="flex items-center gap-3 flex-wrap">
               <Link
                 href={`/movies/${movie.id}`}
-                className="flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-sm bg-white text-black hover:bg-white/90 transition-colors"
+                className="btn-primary"
               >
-                <Info className="w-4 h-4" aria-hidden />
-                View film
+                Open the film
               </Link>
               {movie.trailerUrl && (
                 <Link
                   href={`/movies/${movie.id}#trailer`}
-                  className="flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:text-white transition-colors backdrop-blur-sm"
+                  className="btn-secondary"
                 >
                   <Play className="w-4 h-4" aria-hidden />
                   Watch trailer

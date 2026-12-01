@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence, Variants, useReducedMotion } from 'framer-motion'
-import { Info, Star, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { formatScore, yearOf } from '@/app/lib/format'
@@ -56,7 +56,7 @@ export default function TrendingBanner({ movies }: { movies: Movie[] }) {
 
   return (
     <div
-      className="relative w-full rounded-2xl overflow-hidden group"
+      className="relative w-full rounded-lg overflow-hidden group"
       style={{ height: 'clamp(280px, 32vw, 420px)' }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -87,23 +87,19 @@ export default function TrendingBanner({ movies }: { movies: Movie[] }) {
           <div className="absolute inset-0 flex items-end p-6 md:p-8 pb-8">
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-accent text-white uppercase tracking-wider">
-                  #{current + 2} trending
+                <span className="text-sm font-semibold text-white/70">
+                  Number {current + 2} today
+                  <span className="hidden md:inline font-normal text-white/50"> · {movie.genres.slice(0, 2).map(g => g.genre.name).join(', ')}</span>
                 </span>
-                {movie.genres.slice(0, 2).map(g => (
-                  <span key={g.genre.name} className="px-2 py-0.5 rounded text-[10px] font-medium bg-white/10 border border-white/10 text-white/70 hidden md:inline">
-                    {g.genre.name}
-                  </span>
-                ))}
               </div>
 
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1.5 line-clamp-1 drop-shadow-lg">{movie.title}</h3>
+              <h3 className="text-xl md:text-3xl font-bold text-white mb-1.5 line-clamp-1 tracking-tight">{movie.title}</h3>
 
               <div className="flex items-center gap-2 text-xs text-white/50 mb-2.5">
                 {movie.voteCount > 0 && (
                   <>
-                    <Star className="w-3 h-3 text-amber-400 fill-amber-400" aria-hidden />
-                    <span className="text-amber-400 font-semibold">{formatScore(movie.rating)}</span>
+                    <Star className="w-3 h-3 text-accent-yellow fill-accent-yellow" aria-hidden />
+                    <span className="text-white font-semibold">{formatScore(movie.rating)}</span>
                     <span>TMDB</span>
                   </>
                 )}
@@ -116,10 +112,9 @@ export default function TrendingBanner({ movies }: { movies: Movie[] }) {
 
               <Link
                 href={`/movies/${movie.id}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs bg-white text-black hover:bg-white/90 transition-colors"
+                className="text-sm font-semibold text-white underline underline-offset-4 hover:text-accent"
               >
-                <Info className="w-3.5 h-3.5" aria-hidden />
-                View film
+                Open the film
               </Link>
             </div>
           </div>
@@ -130,7 +125,7 @@ export default function TrendingBanner({ movies }: { movies: Movie[] }) {
         type="button"
         onClick={prev}
         aria-label="Previous film"
-        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center border border-white/15 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/20 transition-all duration-200"
+        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/20 transition-all duration-200"
       >
         <ChevronLeft className="w-4 h-4 text-white" />
       </button>
@@ -138,7 +133,7 @@ export default function TrendingBanner({ movies }: { movies: Movie[] }) {
         type="button"
         onClick={next}
         aria-label="Next film"
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center border border-white/15 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/20 transition-all duration-200"
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/20 transition-all duration-200"
       >
         <ChevronRight className="w-4 h-4 text-white" />
       </button>

@@ -28,7 +28,7 @@ export default function MiniCard({ movie, myRating }: Props) {
             alt=""
             fill
             sizes="130px"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-white/20 text-xs p-2 text-center">{movie.title}</div>
@@ -36,16 +36,16 @@ export default function MiniCard({ movie, myRating }: Props) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-2 z-20">
-          <h3 className="text-xs font-medium text-white/90 line-clamp-1 drop-shadow-md group-hover:text-white transition-colors">
+          <h3 className="text-xs font-medium text-white line-clamp-1 group-hover:underline underline-offset-2">
             {movie.title}
           </h3>
           {myRating ? (
-            <p className="flex items-center gap-1 text-[10px] text-white/70 mt-0.5">
+            <p className="flex items-center gap-1 text-xs text-white/70 mt-0.5">
               <Star className="w-2.5 h-2.5 text-accent fill-accent" aria-hidden />
               <span className="font-medium text-white/90">You: {myRating}/10</span>
             </p>
           ) : movie.voteCount > 0 ? (
-            <p className="flex items-center gap-1 text-[10px] text-white/70 mt-0.5">
+            <p className="flex items-center gap-1 text-xs text-white/70 mt-0.5">
               <Star className="w-2.5 h-2.5 text-accent-yellow fill-accent-yellow" aria-hidden />
               <span className="font-medium text-white/90">{formatScore(movie.rating)}</span>
               <span>TMDB</span>

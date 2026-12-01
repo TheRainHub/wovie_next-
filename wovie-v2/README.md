@@ -8,13 +8,22 @@ Live demo: [wovienext.vercel.app](https://wovienext.vercel.app). The original KA
 
 ## What it does
 
-- **Catalogue**: the ~300 most popular films on TMDB, stored in Postgres. Sort by popularity, top rated, newest or
-  title, filter by genre, search by title. Every filter is part of the URL.
+- **Catalogue**: the ~300 most popular films on TMDB, stored in Postgres, laid out as a mosaic of small and large
+  posters, backdrops and muted trailers (`app/lib/mosaic.ts`). Sort by popularity, top rated, newest or title, filter
+  by genre, search by title. Every filter is part of the URL.
+- **Swipe** (`/swipe`): right for films you would watch, left for the rest. After 20 cards (or earlier) Wovie scores
+  every other film against what you liked and skipped, by genre, era and rating (`app/lib/match.ts`), and shows the
+  best match with a few runners-up.
+- **Random film** (`/pick`): one film at random from the whole catalogue or your watch later list, optionally in one
+  genre.
+- **Watch later** (`/watchlist`): the films you want to see, saved from film pages, picks and swipes.
 - **Trending**: today's trending films on TMDB, on the home page and at the top of the catalogue.
 - **Film pages**: overview, age rating, runtime, cast and crew, trailer and similar films, straight from TMDB.
 - **Ratings**: no score in the app is typed by hand. See [How scores are worked out](#how-scores-are-worked-out).
-- **Accounts**: email and password. Signed-in people can rate films 1–10, keep favourites and make lists (rename,
-  delete, take films off).
+- **Accounts**: email and password. Signed-in people can rate films 1–10, keep favourites, a watch later list and
+  their own lists (rename, delete, take films off).
+- **Film page colour**: the accent is read from the poster, preferring vivid colours over large grey areas, and
+  lightened until it reaches 4.5:1 contrast with the page (`app/lib/accent.ts`).
 
 Wovie does not stream or sell films. The play buttons start the trailer, which is hosted on YouTube.
 
@@ -74,13 +83,13 @@ database in Frankfurt: every page makes several queries, and from Vercel's defau
 
 ```
 app/
-├── (main)/          catalogue, film pages, top rated, new releases, profile, lists
+├── (main)/          catalogue, film pages, top rated, new releases, swipe, random pick, watch later, profile, lists
 ├── (auth)/          login and registration forms (shown on the home page)
 ├── api/             route handlers: catalogue pages, ratings, favourites, lists, sign-up
 ├── components/      header, footer, poster card, favourite and list controls
 └── lib/             TMDB client, catalogue queries and sync, rating maths, auth
 prisma/              schema, migrations, seed (= catalogue sync)
-proxy.ts             sends signed-out visitors from /profile and /lists to the login form
+proxy.ts             sends signed-out visitors from /profile, /lists and /watchlist to the login form
 ```
 
 ## Not done yet

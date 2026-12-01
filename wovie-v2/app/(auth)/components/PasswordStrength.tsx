@@ -61,13 +61,13 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
       {/* Label */}
       <div className="flex justify-between items-center">
         <span
-          className="text-[10px] font-medium tracking-wide uppercase"
+          className="text-xs font-medium"
           style={{ color: config.color }}
         >
           {config.label}
         </span>
         {result.feedback.warning && (
-          <span className="text-[10px] text-white/40 truncate max-w-[200px]">
+          <span className="text-xs text-white/50 truncate max-w-[220px]">
             {result.feedback.warning}
           </span>
         )}

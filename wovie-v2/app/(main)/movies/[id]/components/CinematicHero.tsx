@@ -32,14 +32,8 @@ export default function CinematicHero({ backdropUrl, trailerKey }: Props) {
   return (
     <div className="fixed inset-0 w-full h-screen -z-10 bg-[#0D0F14] overflow-hidden" aria-hidden>
       {backdropUrl && (
-        <motion.img
-          src={backdropUrl}
-          alt=""
-          initial={{ scale: 1 }}
-          animate={reduceMotion ? undefined : { scale: 1.1 }}
-          transition={{ duration: 25, repeat: Infinity, repeatType: 'reverse', ease: 'linear' }}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        // eslint-disable-next-line @next/next/no-img-element -- full-bleed fixed backdrop
+        <img src={backdropUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
       )}
 
       {playTrailer && trailerKey && (
