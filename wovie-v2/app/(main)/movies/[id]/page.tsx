@@ -85,7 +85,7 @@ export default async function FilmPage({ params }: { params: Params }) {
   return (
     <div className="pb-20">
       <SaveLastVisited movieId={film.id} />
-      <CinematicHero backdropUrl={imageUrl(film.backdrop_path, 'original')} trailerKey={trailer?.key} />
+      <CinematicHero backdropUrl={imageUrl(film.backdrop_path, 'w1280')} trailerKey={trailer?.key} />
 
       {/* Scrolls over the fixed backdrop */}
       <div className="relative z-10 mt-[45vh]">

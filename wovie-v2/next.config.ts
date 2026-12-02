@@ -2,14 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    qualities: [25, 50, 75, 95, 100],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'image.tmdb.org',
-        pathname: '/t/p/**',
-      },
-    ],
+    // Every next/image picture comes from TMDB, which serves ready-made sizes;
+    // see app/lib/tmdb-image.ts.
+    loader: "custom",
+    loaderFile: "./app/lib/tmdb-image.ts",
   },
 };
 

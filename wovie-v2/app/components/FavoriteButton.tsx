@@ -66,7 +66,7 @@ export default function FavoriteButton({ movieId, initialIsFavorite, className =
       aria-pressed={isFavorite}
       aria-label={label}
       title={label}
-      className={className || 'p-2 rounded-full backdrop-blur-sm bg-black/30 hover:bg-black/50 transition-colors'}
+      className={className || 'p-2 rounded-full bg-black/55 hover:bg-black/80 transition-colors'}
     >
       <motion.div
         whileTap={{ scale: 0.8 }}

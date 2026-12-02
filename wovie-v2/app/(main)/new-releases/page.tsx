@@ -41,7 +41,7 @@ export default async function NewReleasesPage() {
 
         {months.map((month, monthIndex) => (
           <section key={month.key} aria-labelledby={`month-${month.key}`} className="mb-14">
-            <h2 id={`month-${month.key}`} className="sticky top-16 z-20 -mx-4 sm:-mx-8 px-4 sm:px-8 py-3 mb-5 bg-background/90 backdrop-blur-md flex items-baseline gap-3">
+            <h2 id={`month-${month.key}`} className="sticky top-16 z-20 -mx-4 sm:-mx-8 px-4 sm:px-8 py-3 mb-5 bg-background flex items-baseline gap-3">
               <span className="text-2xl font-semibold">{month.label}</span>
               <span className="text-sm text-white/40">
                 {month.movies.length} {month.movies.length === 1 ? 'film' : 'films'}

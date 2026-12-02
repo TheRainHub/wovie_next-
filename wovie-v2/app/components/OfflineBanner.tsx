@@ -40,7 +40,6 @@ export default function OfflineBanner() {
 
   return (
     <AnimatePresence>
-      {/* Баннер оффлайн */}
       {!isOnline && (
         <motion.div
           key="offline"
@@ -50,10 +49,8 @@ export default function OfflineBanner() {
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="fixed top-20 left-1/2 -translate-x-1/2 z-[200]
                      flex items-center gap-2.5
-                     bg-red-500/95 text-white
-                     px-5 py-2.5 rounded-xl
-                     shadow-[0_4px_24px_rgba(239,68,68,0.4)]
-                     backdrop-blur-md border border-red-400/30"
+                     bg-[#2a1214] text-white border border-red-400/40
+                     px-5 py-2.5 rounded-lg"
           role="alert"
           aria-live="assertive"
         >
@@ -62,7 +59,6 @@ export default function OfflineBanner() {
         </motion.div>
       )}
 
-      {/* Кратковременный баннер восстановления */}
       {isOnline && showRestored && (
         <motion.div
           key="restored"
@@ -72,10 +68,8 @@ export default function OfflineBanner() {
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="fixed top-20 left-1/2 -translate-x-1/2 z-[200]
                      flex items-center gap-2.5
-                     bg-emerald-500/95 text-white
-                     px-5 py-2.5 rounded-xl
-                     shadow-[0_4px_24px_rgba(16,185,129,0.4)]
-                     backdrop-blur-md border border-emerald-400/30"
+                     bg-[#10241b] text-white border border-emerald-400/40
+                     px-5 py-2.5 rounded-lg"
           role="status"
           aria-live="polite"
         >

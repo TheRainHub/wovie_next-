@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, ListVideo, Star } from "lucide-react";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import LoginForm from "@/app/(auth)/components/LoginForm";
@@ -20,9 +19,9 @@ interface Props {
 }
 
 const FEATURES = [
-  { icon: Star, title: "Real scores", text: "TMDB ratings with their vote counts, and the average of what people on Wovie gave each film." },
-  { icon: Heart, title: "Favourites", text: "Keep the films you love in one place." },
-  { icon: ListVideo, title: "Your own lists", text: "Plan what to watch next, or group films however you like." },
+  { href: "/swipe", title: "Swipe", text: "Yes or no on twenty films, then get the one that fits your mood." },
+  { href: "/pick", title: "Random film", text: "Can't choose? Get one at random from your list or the whole catalogue." },
+  { href: "/watchlist", title: "Watch later", text: "Keep what you want to see in one list, then let Wovie pick from it." },
 ];
 
 const authVariants = {
@@ -80,19 +79,22 @@ export default function Landing({ backdrop, posters }: Props) {
               className="w-full max-w-5xl"
             >
               <div className="text-center max-w-2xl mx-auto">
-                <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-5">Find a film, keep a watchlist</h1>
-                <p className="text-white/60 text-lg mb-8">
-                  Browse what&apos;s popular, see how it is rated, then save it for later. Film data comes from TMDB.
+                <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-5">Decide what to watch tonight</h1>
+                <p className="text-white/65 text-lg mb-8">
+                  Swipe through films, keep the ones you want to see, and let Wovie pick one when you can&apos;t.
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <Link href="/movies" className="px-7 py-3 rounded-xl font-semibold bg-white text-black hover:bg-white/90 transition-colors">
-                    Browse films
+                <div className="flex flex-wrap items-center justify-center gap-6">
+                  <Link href="/swipe" className="btn-primary px-7 text-base">
+                    Start swiping
+                  </Link>
+                  <Link href="/movies" className="font-medium text-white/75 hover:text-white underline-offset-4 hover:underline">
+                    Browse all films
                   </Link>
                   {!signedIn && (
                     <button
                       type="button"
                       onClick={() => open("register")}
-                      className="px-7 py-3 rounded-xl font-medium bg-white/10 border border-white/15 hover:bg-white/20 transition-colors"
+                      className="font-medium text-white/75 hover:text-white underline-offset-4 hover:underline"
                     >
                       Create an account
                     </button>
@@ -104,7 +106,7 @@ export default function Landing({ backdrop, posters }: Props) {
                 <ul className="mt-14 grid grid-cols-3 sm:grid-cols-6 gap-3 max-w-4xl mx-auto" aria-label="Trending today">
                   {posters.map((p, i) => (
                     <li key={p.id} className={i >= 3 ? "hidden sm:block" : undefined}>
-                      <Link href={`/movies/${p.id}`} className="block aspect-[2/3] relative rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-colors">
+                      <Link href={`/movies/${p.id}`} className="block aspect-[2/3] relative rounded-lg overflow-hidden bg-card">
                         <Image src={p.posterUrl} alt={p.title} fill sizes="(max-width: 640px) 33vw, 150px" className="object-cover" />
                       </Link>
                     </li>
@@ -112,12 +114,13 @@ export default function Landing({ backdrop, posters }: Props) {
                 </ul>
               )}
 
-              <ul className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-                {FEATURES.map(({ icon: Icon, title, text }) => (
-                  <li key={title} className="rounded-xl bg-white/5 border border-white/10 p-5">
-                    <Icon className="w-5 h-5 text-accent mb-3" aria-hidden />
-                    <h2 className="font-semibold mb-1">{title}</h2>
-                    <p className="text-sm text-white/50">{text}</p>
+              <ul className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8 max-w-4xl mx-auto text-left">
+                {FEATURES.map(({ href, title, text }) => (
+                  <li key={title} className="border-t border-white/15 pt-4">
+                    <h2 className="font-semibold mb-1">
+                      <Link href={href} className="hover:underline underline-offset-4">{title}</Link>
+                    </h2>
+                    <p className="text-sm text-white/60">{text}</p>
                   </li>
                 ))}
               </ul>

@@ -23,6 +23,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   favorites  Favorite[]
+  watchLater WatchLater[]
   watchHistory WatchHistory[]
   reviews    Review[]
   watchlists Watchlist[]
@@ -53,6 +54,7 @@ model Movie {
   genres    MovieGenre[]
   cast      MovieActor[]
   favorites Favorite[]
+  watchLater WatchLater[]
   reviews   Review[]
   watchlistItems WatchlistItem[]
   watchHistory WatchHistory[]
@@ -103,6 +105,17 @@ model MovieActor {
 // ========================
 
 model Favorite {
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId  String
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId Int
+  addedAt DateTime @default(now())
+
+  @@id([userId, movieId])
+}
+
+// Films a user wants to watch. The random pick and the swipe match draw on it.
+model WatchLater {
   user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId  String
   movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)

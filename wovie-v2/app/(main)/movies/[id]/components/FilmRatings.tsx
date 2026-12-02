@@ -56,7 +56,7 @@ export default function FilmRatings({ movieId, signedIn, loaded, community, myRa
   return (
     <div className="flex flex-col gap-3 min-w-[16rem]">
       <div>
-        <p className="text-white/40 text-[10px] tracking-wider uppercase mb-1">Wovie rating</p>
+        <p className="text-white/50 text-xs mb-1">Wovie rating</p>
         {!loaded ? (
           <p className="h-7 w-32 rounded bg-white/5 animate-pulse" aria-label="Loading" />
         ) : community ? (
@@ -72,7 +72,7 @@ export default function FilmRatings({ movieId, signedIn, loaded, community, myRa
       </div>
 
       <div>
-        <p id={`rate-${movieId}`} className="text-white/40 text-[10px] tracking-wider uppercase mb-1.5">
+        <p id={`rate-${movieId}`} className="text-white/50 text-xs mb-1.5">
           {myRating ? `Your rating: ${myRating}` : 'Your rating'}
         </p>
         {!loaded ? null : signedIn ? (

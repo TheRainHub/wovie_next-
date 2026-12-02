@@ -2,11 +2,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, Variants } from 'framer-motion'
 import { Play, Plus } from 'lucide-react'
 import { useAccentColor } from '../hooks/useAccentColor'
 import WatchlistDropdown from '@/app/components/WatchlistDropdown'
 import FavoriteButton from '@/app/components/FavoriteButton'
+import WatchLaterButton from '@/app/components/WatchLaterButton'
 import { formatDate, formatMoney, formatRuntime, yearOf } from '@/app/lib/format'
 import { loginHref } from '@/app/lib/login'
 import RatingChart from './RatingChart'
@@ -40,18 +40,13 @@ interface FilmState {
   community: Community | null
   myRating: number | null
   isFavorite: boolean
+  wantToWatch: boolean
   watchlists: { id: string; name: string; contains: boolean }[]
 }
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-}
+const iconButton = 'p-3 rounded-lg border border-white/15 text-white/85 hover:border-white/35 hover:text-white transition-colors'
+const secondaryButton =
+  'inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium border border-white/15 text-white/85 hover:border-white/35 hover:text-white transition-colors'
 
 export default function PosterInfo({ film }: { film: FilmInfo }) {
   const pathname = usePathname()
@@ -82,47 +77,39 @@ export default function PosterInfo({ film }: { film: FilmInfo }) {
     return () => controller.abort()
   }, [film.id])
 
-  const chipStyle = { backgroundColor: accent.rgba(0.06), border: `1px solid ${accent.rgba(0.15)}`, color: 'rgba(255,255,255,0.8)' }
-  const secondaryButton =
-    'flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 text-white px-6 py-3.5 rounded-xl font-medium backdrop-blur-sm'
+  const facts = [film.certification?.certification, ...film.genres.map(g => g.name), runtime].filter(Boolean)
 
   return (
     <div className="flex flex-col gap-8 px-4 sm:px-8 -mt-20 relative z-10">
       <div className="flex flex-col md:flex-row gap-8">
-        <motion.div
-          className="w-[200px] sm:w-[260px] lg:w-[320px] flex-shrink-0 self-center md:self-start rounded-xl overflow-hidden"
-          style={{ boxShadow: `0 20px 60px ${accent.rgba(0.3)}, 0 0 80px ${accent.rgba(0.1)}`, border: `1px solid ${accent.rgba(0.15)}` }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
+        <div className="w-[200px] sm:w-[260px] lg:w-[320px] flex-shrink-0 self-center md:self-start rounded-lg overflow-hidden border border-white/10">
           {film.posterUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- crossOrigin is needed to read its colours for the accent
             <img src={film.posterUrl} alt={`${film.title} poster`} className="w-full block object-cover" crossOrigin="anonymous" />
           ) : (
             <div className="w-full aspect-[2/3] flex items-center justify-center text-white/30">No poster</div>
           )}
-        </motion.div>
+        </div>
 
-        <motion.div className="flex-1 md:pt-12 flex flex-col justify-end pb-4" variants={containerVariants} initial="hidden" animate="show">
-          <motion.div variants={itemVariants} className="mb-6">
+        <div className="flex-1 md:pt-12 flex flex-col justify-end pb-4">
+          <div className="mb-6">
             {film.logoUrl ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- title artwork from TMDB */}
-                <img src={film.logoUrl} alt="" className="max-h-[120px] object-contain object-left drop-shadow-2xl mb-4" />
+                <img src={film.logoUrl} alt="" className="max-h-[120px] object-contain object-left mb-4" />
                 <h1 className="sr-only">{film.title}</h1>
               </>
             ) : (
-              <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-2 drop-shadow-lg">{film.title}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-2">{film.title}</h1>
             )}
-            <p className="text-white/60 text-base font-medium">
+            <p className="text-white/60 text-base">
               {film.originalTitle !== film.title && `${film.originalTitle}, `}
               {year}
-              {countryNames && ` — ${countryNames}`}
+              {countryNames && ` · ${countryNames}`}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-8 mb-6">
+          <div className="flex flex-wrap items-center gap-8 mb-6">
             {film.voteCount > 0 ? (
               <RatingChart score={film.voteAverage} votes={film.voteCount} accent={accent.hex} />
             ) : (
@@ -137,52 +124,43 @@ export default function PosterInfo({ film }: { film: FilmInfo }) {
               accent={accent.hex}
               onChange={(myRating, community) => setState(s => (s ? { ...s, myRating, community } : s))}
             />
-          </motion.div>
+          </div>
 
-          <motion.ul variants={itemVariants} className="flex flex-wrap gap-2 mb-6">
-            {film.certification && (
-              <li
-                className="px-3 py-1.5 text-sm rounded-full font-medium"
-                style={{ backgroundColor: accent.rgba(0.1), border: `1px solid ${accent.rgba(0.2)}`, color: accent.rgba(0.9) }}
-                title={`Age rating in ${film.certification.region}`}
-              >
-                {film.certification.certification}
-              </li>
-            )}
-            {film.genres.map(g => (
-              <li key={g.id} className="px-3 py-1.5 text-sm rounded-full font-medium" style={chipStyle}>
-                {g.name}
-              </li>
-            ))}
-            {runtime && (
-              <li className="px-3 py-1.5 text-sm rounded-full font-medium" style={chipStyle}>
-                {runtime}
-              </li>
-            )}
-          </motion.ul>
+          {facts.length > 0 && (
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/70 mb-6">
+              {facts.map((fact, i) => (
+                <span key={`${fact}-${i}`} className="flex items-center gap-2">
+                  {i > 0 && <span className="text-white/25" aria-hidden>·</span>}
+                  <span title={i === 0 && film.certification ? `Age rating in ${film.certification.region}` : undefined}>{fact}</span>
+                </span>
+              ))}
+            </p>
+          )}
 
-          <motion.div variants={itemVariants} className="mb-8">
+          <div className="mb-8">
             {film.tagline && (
-              <p className="italic text-lg mb-3 font-medium drop-shadow-sm" style={{ color: accent.hex }}>
-                «{film.tagline}»
+              <p className="text-lg mb-3 font-medium" style={{ color: accent.hex }}>
+                {film.tagline}
               </p>
             )}
-            <p className="text-white/80 text-base leading-relaxed max-w-4xl drop-shadow-sm">
+            <p className="text-white/80 text-base leading-relaxed max-w-4xl">
               {film.overview || 'TMDB has no description for this film yet.'}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 relative">
+          <div className="flex flex-wrap items-center gap-3 relative">
             {film.hasTrailer && (
               <a
                 href="#trailer"
-                className="flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold transition-all duration-300"
-                style={{ backgroundColor: accent.hex, color: accent.isDark ? '#fff' : '#000', boxShadow: `0 8px 32px ${accent.rgba(0.4)}` }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold transition-[filter] hover:brightness-110"
+                style={{ backgroundColor: accent.hex, color: accent.onAccent }}
               >
-                <Play className="w-5 h-5" style={{ fill: accent.isDark ? '#fff' : '#000' }} aria-hidden />
+                <Play className="w-4 h-4 fill-current" aria-hidden />
                 Watch trailer
               </a>
             )}
+
+            <WatchLaterButton movieId={film.id} initialWanted={state?.wantToWatch ?? false} />
 
             {state?.signedIn ? (
               <div className="relative">
@@ -192,14 +170,14 @@ export default function PosterInfo({ film }: { film: FilmInfo }) {
                   aria-expanded={isWatchlistOpen}
                   className={secondaryButton}
                 >
-                  <Plus className="w-5 h-5" aria-hidden />
+                  <Plus className="w-4 h-4" aria-hidden />
                   Add to list
                 </button>
                 <WatchlistDropdown movieId={film.id} watchlists={state.watchlists} isOpen={isWatchlistOpen} onClose={closeWatchlist} />
               </div>
             ) : (
               <Link href={loginHref(pathname)} className={secondaryButton}>
-                <Plus className="w-5 h-5" aria-hidden />
+                <Plus className="w-4 h-4" aria-hidden />
                 Add to list
               </Link>
             )}
@@ -208,23 +186,16 @@ export default function PosterInfo({ film }: { film: FilmInfo }) {
               movieId={film.id}
               initialIsFavorite={state?.isFavorite ?? false}
               iconClassName="w-5 h-5"
-              className="p-3.5 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 text-white rounded-xl backdrop-blur-sm"
+              className={iconButton}
             />
-            <ShareButton title={film.title} />
-          </motion.div>
-        </motion.div>
+            <ShareButton title={film.title} className={iconButton} />
+          </div>
+        </div>
       </div>
 
       {details.length > 0 && (
-        <motion.section
-          className="mt-4"
-          aria-labelledby="details-heading"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >
+        <section className="mt-4" aria-labelledby="details-heading">
           <h2 id="details-heading" className="text-xl font-medium text-white mb-2">Details</h2>
-          {/* A plain list, no cards: label on the left, people or facts on the right. */}
           <dl className="grid md:grid-cols-2 md:gap-x-16">
             {details.map(([label, value]) => (
               <div key={label} className="flex gap-6 py-3 border-b border-white/[0.06]">
@@ -233,7 +204,7 @@ export default function PosterInfo({ film }: { film: FilmInfo }) {
               </div>
             ))}
           </dl>
-        </motion.section>
+        </section>
       )}
     </div>
   )

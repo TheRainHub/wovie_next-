@@ -11,9 +11,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
   try {
     const userId = await currentUserId()
-    const [community, favorite, myReview, lists] = await Promise.all([
+    const [community, favorite, wanted, myReview, lists] = await Promise.all([
       prisma.review.aggregate({ where: { movieId }, _avg: { rating: true }, _count: { _all: true } }),
       userId ? prisma.favorite.findUnique({ where: { userId_movieId: { userId, movieId } } }) : null,
+      userId ? prisma.watchLater.findUnique({ where: { userId_movieId: { userId, movieId } } }) : null,
       userId ? prisma.review.findUnique({ where: { userId_movieId: { userId, movieId } } }) : null,
       userId
         ? prisma.watchlist.findMany({
@@ -29,6 +30,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       community: communityScore(community._avg.rating, community._count._all),
       myRating: myReview?.rating ?? null,
       isFavorite: Boolean(favorite),
+      wantToWatch: Boolean(wanted),
       watchlists: lists.map(l => ({ id: l.id, name: l.name, contains: l.items.length > 0 })),
     })
   } catch (error) {

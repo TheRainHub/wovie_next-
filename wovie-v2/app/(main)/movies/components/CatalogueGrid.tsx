@@ -1,11 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
-import PosterCard, { type PosterCardMovie } from '@/app/components/PosterCard'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { catalogueSearch, type CatalogueQuery } from '@/app/lib/catalog-query'
+import { mosaicSizes } from '@/app/lib/mosaic'
+import MosaicTile, { type MosaicMovie } from './MosaicTile'
 
 interface Props {
-  initialMovies: PosterCardMovie[]
+  initialMovies: MosaicMovie[]
   query: CatalogueQuery
   initialHasMore: boolean
 }
@@ -18,6 +19,7 @@ export default function CatalogueGrid({ initialMovies, query, initialHasMore }: 
   const [loading, setLoading] = useState(false)
   const [failed, setFailed] = useState(false)
   const sentinel = useRef<HTMLDivElement>(null)
+  const sizes = useMemo(() => mosaicSizes(movies), [movies])
 
   const loadMore = useCallback(async () => {
     if (loading || !hasMore) return
@@ -26,7 +28,7 @@ export default function CatalogueGrid({ initialMovies, query, initialHasMore }: 
     try {
       const res = await fetch(`/api/movies${catalogueSearch({ ...query, page: page + 1 })}`)
       if (!res.ok) throw new Error(`Catalogue page failed: ${res.status}`)
-      const data: { movies: PosterCardMovie[]; hasMore: boolean } = await res.json()
+      const data: { movies: MosaicMovie[]; hasMore: boolean } = await res.json()
       setMovies(prev => {
         const seen = new Set(prev.map(m => m.id))
         return [...prev, ...data.movies.filter(m => !seen.has(m.id))]
@@ -53,18 +55,20 @@ export default function CatalogueGrid({ initialMovies, query, initialHasMore }: 
 
   return (
     <>
-      <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-        {movies.map((m, i) => (
-          <li key={m.id}>
-            <PosterCard movie={m} priority={i < 5} />
-          </li>
-        ))}
-      </ul>
+      <div className="mosaic">
+        <ul className="mosaic-grid">
+          {movies.map((m, i) => (
+            <li key={m.id} className={`tile-${sizes[i]}`}>
+              <MosaicTile movie={m} size={sizes[i]} priority={i < 4} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {hasMore && (
         <div ref={sentinel} className="flex justify-center py-10 text-sm text-white/40" aria-live="polite">
           {failed ? (
-            <button type="button" onClick={loadMore} className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80">
+            <button type="button" onClick={loadMore} className="btn-secondary">
               Couldn&apos;t load more films. Try again
             </button>
           ) : loading ? (
@@ -77,7 +81,7 @@ export default function CatalogueGrid({ initialMovies, query, initialHasMore }: 
       )}
 
       {!hasMore && movies.length > 20 && (
-        <p className="text-center text-white/25 text-sm py-10">That&apos;s all {movies.length} films</p>
+        <p className="text-center text-white/30 text-sm py-10">That&apos;s all {movies.length} films</p>
       )}
     </>
   )

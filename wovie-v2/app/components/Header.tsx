@@ -5,13 +5,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect, useRef } from "react";
-import { Search, ChevronDown, LogOut, Menu, User, X } from "lucide-react";
+import { Bookmark, Search, ChevronDown, LogOut, Menu, User, X } from "lucide-react";
 import { loginHref } from "@/app/lib/login";
 
 const NAV_LINKS = [
   { label: "Films", href: "/movies" },
   { label: "Top rated", href: "/top-rated" },
   { label: "New releases", href: "/new-releases" },
+  { label: "Swipe", href: "/swipe" },
+  { label: "Random", href: "/pick" },
 ];
 
 export default function Header() {
@@ -70,14 +72,9 @@ export default function Header() {
   const initial = session?.user?.name ? session.user.name.charAt(0).toUpperCase() : "?";
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${
-        scrolled || menuOpen
-          ? "bg-[#0a0b0d]/95 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.05)]"
-          : "bg-gradient-to-b from-black/60 to-transparent"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        scrolled || menuOpen ? "bg-[#0a0b0d] border-b border-white/[0.06]" : "bg-gradient-to-b from-black/60 to-transparent"
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
@@ -85,21 +82,19 @@ export default function Header() {
           <Link
             href="/movies"
             aria-label="Wovie, all films"
-            className="relative inline-flex items-baseline font-logo font-bold tracking-wider transition-transform duration-300 ease-out hover:scale-110 group"
+            className="inline-flex items-baseline font-logo tracking-wide text-white"
           >
-            <span className="text-4xl text-white transition-[text-shadow] duration-500 ease-out [text-shadow:0_0_15px_rgba(255,255,255,0.35)] group-hover:[text-shadow:0_0_18px_rgba(232,69,74,0.75)]">
-              W
-            </span>
-            <span className="text-3xl text-white/95 transition-colors duration-300 group-hover:text-white">ovie</span>
+            <span className="text-4xl">W</span>
+            <span className="text-3xl">ovie</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1.5">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={isActive(href) ? "page" : undefined}
-                className="relative px-3.5 py-1.5 rounded-md text-[15px] font-medium text-white/60 hover:text-white transition-colors aria-[current=page]:text-white after:absolute after:bottom-0 after:left-3 after:h-0.5 after:w-[calc(100%-24px)] after:bg-accent after:scale-x-0 aria-[current=page]:after:scale-x-100 after:transition-transform after:duration-300"
+                className="relative px-3 py-1.5 text-[15px] font-medium text-white/60 hover:text-white transition-colors aria-[current=page]:text-white after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-accent after:hidden aria-[current=page]:after:block"
               >
                 {label}
               </Link>
@@ -158,6 +153,18 @@ export default function Header() {
             )}
           </AnimatePresence>
 
+          {session?.user && (
+            <Link
+              href="/watchlist"
+              aria-label="Watch later"
+              title="Watch later"
+              aria-current={isActive("/watchlist") ? "page" : undefined}
+              className="hidden sm:block p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/5 aria-[current=page]:text-white"
+            >
+              <Bookmark className="w-[18px] h-[18px]" />
+            </Link>
+          )}
+
           <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
 
           {status === "loading" ? (
@@ -173,9 +180,9 @@ export default function Header() {
               >
                 {session.user.image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- avatar URL may be any host
-                  <img src={session.user.image} alt="" className="w-7 h-7 rounded-md object-cover border border-white/10" />
+                  <img src={session.user.image} alt="" className="w-7 h-7 rounded-full object-cover" />
                 ) : (
-                  <span className="w-7 h-7 rounded-md bg-gradient-to-br from-[#D4537E] to-[#993556] flex items-center justify-center text-xs font-bold text-white border border-white/10">
+                  <span className="w-7 h-7 rounded-full bg-accent-strong flex items-center justify-center text-xs font-bold text-white">
                     {initial}
                   </span>
                 )}
@@ -189,12 +196,16 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.95 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-2 w-52 py-1.5 rounded-xl bg-[#1a1c20] border border-white/10 shadow-xl shadow-black/40"
+                    className="absolute right-0 top-full mt-2 w-52 py-1.5 rounded-lg bg-[#1a1c20] border border-white/10"
                   >
                     <div className="px-4 py-3 border-b border-white/5">
                       <p className="text-sm font-medium text-white line-clamp-1">{session.user.name}</p>
                       <p className="text-xs text-white/40 line-clamp-1">{session.user.email}</p>
                     </div>
+                    <Link href="/watchlist" className="flex items-center gap-3 px-4 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors">
+                      <Bookmark className="w-4 h-4" aria-hidden />
+                      Watch later
+                    </Link>
                     <Link href="/profile" className="flex items-center gap-3 px-4 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors">
                       <User className="w-4 h-4" aria-hidden />
                       Profile and lists
@@ -228,7 +239,7 @@ export default function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="md:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5"
+            className="lg:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -236,7 +247,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav" aria-label="Main" className="md:hidden border-t border-white/5 px-4 py-2">
+        <nav id="mobile-nav" aria-label="Main" className="lg:hidden border-t border-white/5 px-4 py-2">
           {NAV_LINKS.map(({ label, href }) => (
             <Link
               key={href}
@@ -247,8 +258,17 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          {session?.user && (
+            <Link
+              href="/watchlist"
+              aria-current={isActive("/watchlist") ? "page" : undefined}
+              className="block px-3 py-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 aria-[current=page]:text-white aria-[current=page]:bg-white/5"
+            >
+              Watch later
+            </Link>
+          )}
         </nav>
       )}
-    </motion.header>
+    </header>
   );
 }

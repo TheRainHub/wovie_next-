@@ -31,8 +31,8 @@ export default function PosterCard({ movie, showFavorite = true, priority = fals
   const isNew = isRecentRelease(movie.releaseDate)
 
   return (
-    <Link href={`/movies/${movie.id}`} className="block group rounded-xl focus-visible:outline-2 focus-visible:outline-accent">
-      <div className="relative aspect-[2/3] rounded-xl overflow-hidden bg-card card-3d">
+    <Link href={`/movies/${movie.id}`} className="block group rounded-lg">
+      <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-card">
         {movie.posterUrl ? (
           <Image
             src={movie.posterUrl}
@@ -48,21 +48,19 @@ export default function PosterCard({ movie, showFavorite = true, priority = fals
           </div>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent" />
 
         <div className="absolute top-2 left-2 right-2 z-10 flex items-start justify-between gap-2">
           <div className="flex flex-col gap-2 items-start">
             {isNew && (
-              <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-accent text-white uppercase tracking-wider shadow-md">
-                New
-              </span>
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-accent-strong text-white">New</span>
             )}
             {showFavorite && <FavoriteButton movieId={movie.id} initialIsFavorite={Boolean(movie.isFavorite)} />}
           </div>
 
           {movie.voteCount > 0 && (
             <span
-              className="flex items-center gap-1 px-2 py-1 rounded-md bg-black/60 backdrop-blur-sm text-[10px] font-bold text-white/90 shadow-md"
+              className="flex items-center gap-1 px-2 py-1 rounded-md bg-black/65 text-xs font-semibold text-white"
               title={`TMDB ${formatScore(movie.rating)} from ${movie.voteCount.toLocaleString('en-US')} votes`}
             >
               <Star className="w-3 h-3 text-accent-yellow fill-accent-yellow" aria-hidden />
@@ -73,10 +71,10 @@ export default function PosterCard({ movie, showFavorite = true, priority = fals
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 z-10 p-3">
-          <h3 className="text-sm font-semibold text-white line-clamp-2 mb-1 drop-shadow-md group-hover:text-accent transition-colors duration-300">
+          <h3 className="text-sm font-semibold text-white line-clamp-2 mb-1 group-hover:underline underline-offset-2">
             {movie.title}
           </h3>
-          <p className="flex items-center gap-1.5 text-[11px] text-white/60">
+          <p className="flex items-center gap-1.5 text-xs text-white/65">
             {year && <span>{year}</span>}
             {year && genre && <span className="text-white/25" aria-hidden>·</span>}
             {genre && <span>{genre}</span>}
