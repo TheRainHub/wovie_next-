@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Play, Star } from 'lucide-react'
+import BackgroundTrailer from '@/app/components/BackgroundTrailer'
 import FavoriteButton from '@/app/components/FavoriteButton'
 import type { PosterCardMovie } from '@/app/components/PosterCard'
 import { formatScore, isRecentRelease, yearOf } from '@/app/lib/format'
@@ -108,7 +109,7 @@ export default function MosaicTile({ movie, size, priority = false }: Props) {
   )
 }
 
-// A muted trailer over the backdrop, only while the tile is on screen.
+// A muted trailer over the backdrop, loaded only while the tile is on screen.
 function TrailerLayer({ youtubeKey: key }: { youtubeKey: string | null }) {
   const ref = useRef<HTMLDivElement>(null)
   const canAutoplay = useCanAutoplay()
@@ -125,12 +126,9 @@ function TrailerLayer({ youtubeKey: key }: { youtubeKey: string | null }) {
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
       {visible && key && (
-        <iframe
-          title="Trailer"
-          tabIndex={-1}
-          src={`https://www.youtube-nocookie.com/embed/${key}?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=${key}&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1`}
-          allow="autoplay; encrypted-media"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[135%] aspect-video min-w-[135%] animate-[fadeIn_1.2s_ease-out]"
+        <BackgroundTrailer
+          youtubeKey={key}
+          iframeClassName="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[135%] aspect-video min-w-[135%]"
         />
       )}
     </div>
